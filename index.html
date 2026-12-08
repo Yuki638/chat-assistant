@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="larkspur">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat assistant demo · Larkspur Lane Rentals (fictional) · Yuki Works</title>
+  <meta name="description" content="A website chat assistant that answers only from a business's own help pages, cites its source, and says when it doesn't know. Runs in the browser. Yuki Works showcase.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <div class="demo-bar">
+    <p><strong>Demo.</strong> Larkspur Lane Rentals is a fictional business made up for this Yuki Works showcase.
+      <a href="https://github.com/Yuki638/chat-assistant">See the code on GitHub</a></p>
+  </div>
+
+  <header class="site">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15 16 6l11 9v11H5z" fill="currentColor"/><path d="M13 26v-7h6v7" fill="#FAF8F4"/></svg>Larkspur Lane</a>
+    <nav aria-label="Main">
+      <a href="#help">Tenant help</a>
+      <a href="#how">How the assistant works</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Rentals &amp; property management</p>
+      <h1 id="hero-title">Rental homes, looked after properly.</h1>
+      <p class="lede">Questions about applying, rent, repairs or moving out? Our help assistant answers from the help pages below and shows you exactly where each answer comes from.</p>
+      <button class="cta" type="button" data-open-chat>Ask the help assistant</button>
+      <div class="try">
+        <p id="try-label">Try a question:</p>
+        <ul aria-labelledby="try-label">
+          <li><button type="button" data-ask>Can I paint my bedroom?</button></li>
+          <li><button type="button" data-ask>When do I get my deposit back?</button></li>
+          <li><button type="button" data-ask>What's the weather tomorrow?</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="help" class="help" aria-labelledby="help-title">
+      <h2 id="help-title">Tenant help pages</h2>
+      <p class="section-lede">This is everything the assistant knows. The page and the assistant read the same Markdown files, so they never disagree.</p>
+      <div id="faq-list"><p>Loading help pages…</p></div>
+    </section>
+
+    <section id="how" class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How the assistant works</h2>
+      <ol class="steps">
+        <li><h3>Reads only your content</h3><p>The help pages are split into short passages and turned into vectors by a small embedding model that runs in the visitor's browser. No server, no API key.</p></li>
+        <li><h3>Answers with its source</h3><p>A question is matched against those passages. The best match is quoted word for word, with a link to the exact section it came from.</p></li>
+        <li><h3>Says when it doesn't know</h3><p>If no passage is similar enough, it doesn't guess. It says so and points to the office's email and phone number instead.</p></li>
+      </ol>
+      <div class="theme">
+        <p id="theme-label">Widget theme (set with CSS variables):</p>
+        <div role="group" aria-labelledby="theme-label">
+          <button type="button" data-theme-btn="larkspur" aria-pressed="true">Larkspur</button>
+          <button type="button" data-theme-btn="yuki" aria-pressed="false">Yuki Works dark</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>Larkspur Lane Rentals, its policies and its contact details are fictional; example.com and 555 numbers are reserved for examples.</p>
+    <p>Made by Yuki Works</p>
+  </footer>
+
+  <script type="module" src="demo.js"></script>
+  <script type="module" src="widget/widget.js" data-yw-chat data-kb="kb/manifest.json"></script>
+</body>
+</html>

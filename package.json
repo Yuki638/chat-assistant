@@ -1,0 +1,12 @@
+{
+  "name": "chat-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Embeddable website chat assistant that answers only from a business's own content, in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve -l 8080 ."
+  }
+}

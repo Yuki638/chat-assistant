@@ -1,0 +1,15 @@
+{
+  "name": "Larkspur Lane Rentals",
+  "pageUrl": "../",
+  "contact": {
+    "text": "email hello@example.com or call 555-0100 (Mon–Fri 9:00–17:30)",
+    "href": "mailto:hello@example.com"
+  },
+  "suggestions": [
+    "Is there an application fee?",
+    "How much is the deposit?",
+    "Do you allow pets?",
+    "What time are you open on Saturday?"
+  ],
+  "docs": ["applying.md", "rent-and-deposits.md", "living-here.md", "moving-out.md"]
+}
