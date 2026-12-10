@@ -72,19 +72,21 @@ export const dot = (a, b) => {
 };
 
 /**
- * Rank chunks against a unit-length query vector. Each chunk carries `vecs` (unit-length vectors
- * of its embeddingTexts) and scores as its best match. Returns at most k hits, one per section,
- * scoring at or above threshold, best first.
+ * Score every section against a unit-length query vector, best first. Each chunk carries `vecs`
+ * (unit-length vectors of its embeddingTexts) and scores as its best match; a section split into
+ * several chunks appears once, with its best chunk.
  */
-export function retrieve(queryVec, chunks, { threshold = SUGGEST_AT, k = 3 } = {}) {
+export function rank(queryVec, chunks) {
   const seen = new Set();
   return chunks
     .map((chunk) => ({ chunk, score: Math.max(...chunk.vecs.map((v) => dot(queryVec, v))) }))
-    .filter((h) => h.score >= threshold)
     .sort((a, b) => b.score - a.score)
-    .filter((h) => !seen.has(h.chunk.anchor) && seen.add(h.chunk.anchor))
-    .slice(0, k);
+    .filter((h) => !seen.has(h.chunk.anchor) && seen.add(h.chunk.anchor));
 }
+
+/** At most k sections from rank() scoring at or above threshold, best first. */
+export const retrieve = (queryVec, chunks, { threshold = SUGGEST_AT, k = 3 } = {}) =>
+  rank(queryVec, chunks).filter((h) => h.score >= threshold).slice(0, k);
 
 /**
  * What the assistant may do with the hits:

@@ -8,5 +8,10 @@
   "scripts": {
     "test": "node --test",
     "start": "npx --yes serve -l 8080 ."
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2"
   }
 }

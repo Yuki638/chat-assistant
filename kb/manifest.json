@@ -11,5 +11,12 @@
     "Do you allow pets?",
     "What time are you open on Saturday?"
   ],
-  "docs": ["applying.md", "rent-and-deposits.md", "living-here.md", "moving-out.md"]
+  "docs": [
+    "applying.md",
+    "rent-and-deposits.md",
+    "living-here.md",
+    "moving-out.md"
+  ],
+  "deskName": "Larkspur Lane front desk",
+  "greeting": "Hello, I'm the front desk. I answer from the tenant handbook on this page and nothing else. When I quote a passage, it lights up in the handbook so you can check it."
 }

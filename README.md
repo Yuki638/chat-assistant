@@ -19,8 +19,19 @@ A Yuki Works studio project, not client work.
 | `data-answer-at` | `0.72` | Score at or above which the top passage is quoted as the answer |
 | `data-suggest-at` | `0.62` | Score at or above which it says "not sure" and offers the closest topics; below it, it says it doesn't know |
 | `data-endpoint` | none | Optional backend that phrases answers (see below) |
+| `data-mount` | none | CSS selector of an element to render the chat inside, with no launcher (the demo's desk uses this) |
 
 `window.YWChat.open()`, `.close()` and `.ask(question)` are available for buttons on the page.
+
+### Events
+
+The widget dispatches events on `document`, so the host page can react to what it found. The demo uses them to highlight the quoted passage and draw the score bars.
+
+| Event | `detail` | |
+| --- | --- | --- |
+| `yw:search` | `{ question }` | A question was sent |
+| `yw:result` | `{ question, verdict, answerAt, suggestAt, hits, sections }` | `verdict` is `answer`, `suggest`, `refuse` or `error`; `sections` holds every section's best score, `hits` the passages shown |
+| `yw:source` | `{ anchor }` | A source link was clicked. Cancelable: call `preventDefault()` to handle the jump yourself |
 
 ## The knowledge base
 
@@ -41,7 +52,7 @@ In each file, `# Title` names a section and every `## Question` starts an entry.
 ## How it works
 
 1. **Chunking** (`widget/core.js`): each `##` entry becomes a chunk. Long entries are split on paragraphs.
-2. **Embedding** (`widget/model.js`): when the chat is first opened, [transformers.js](https://github.com/huggingface/transformers.js) loads `bge-small-en-v1.5` (quantised, about 34 MB, cached by the browser afterwards). Each chunk is embedded whole and sentence by sentence, and scores as its best match.
+2. **Embedding** (`widget/model.js`, in a Web Worker `widget/embed-worker.js` so the page never stalls): when the chat is first opened or focused, [transformers.js](https://github.com/huggingface/transformers.js) loads `bge-small-en-v1.5` (quantised, about 34 MB, cached by the browser afterwards). Each chunk is embedded whole and sentence by sentence, and scores as its best match.
 3. **Deciding** (`decide` in `core.js`): the top cosine similarity picks one of three replies:
    - at or above `answer-at`: quote the passage word for word, with a link to its source;
    - at or above `suggest-at`: say it is not sure and offer the closest topics as buttons;
@@ -80,11 +91,13 @@ When an endpoint is set, the widget's footer note changes to say that matched pa
 
 ## Accessibility
 
-Launcher with `aria-expanded`, a labelled non-modal dialog, `role="log"` for messages and `role="status"` for loading. Focus moves to the input on open and back to the launcher on Escape or close. The scrollable log is keyboard-focusable. Reduced motion turns off animations. The panel goes full screen under 480 px wide. Lighthouse accessibility and best practices score 100 on the demo page, with the chat closed and with it open in both themes.
+Launcher with `aria-expanded`, a labelled non-modal dialog, `role="log"` for messages and `role="status"` for loading. Focus moves to the input on open and back to the launcher on Escape or close. The scrollable log is keyboard-focusable. Reduced motion turns off animations. The panel goes full screen under 480 px wide. Lighthouse (mobile) on the demo page: accessibility, best practices and SEO 100, performance 95+.
 
 ## Theming
 
-The widget lives in a shadow root, so page CSS can't break it. It reads these CSS variables from the page: `--yw-accent`, `--yw-on-accent`, `--yw-bg`, `--yw-surface`, `--yw-text`, `--yw-muted`, `--yw-border`, `--yw-link`, `--yw-user-bg`, `--yw-user-text`, `--yw-radius`, `--yw-font`. With none set it uses the Yuki Works dark theme. Check text contrast when you change them.
+The widget lives in a shadow root, so page CSS can't break it. It reads these CSS variables from the page: `--yw-accent`, `--yw-on-accent`, `--yw-bg`, `--yw-surface`, `--yw-text`, `--yw-muted`, `--yw-border`, `--yw-link`, `--yw-user-bg`, `--yw-user-text`, `--yw-radius`, `--yw-font`. With none set it uses the Yuki Works dark theme. `--yw-font-display` and `--yw-font-mono` set the title and readout fonts. Check text contrast when you change them.
+
+For deeper changes, the panel exposes `::part()` names: `launcher`, `panel`, `header`, `title`, `sub`, `log`, `status`, `chips`, `form`, `input`, `send`, `note`, `msg`, `bot`, `user`, `chip`, `quote`, `readout`.
 
 ## Develop
 
@@ -93,7 +106,7 @@ npm test              # chunking, retrieval, thresholds, safe Markdown (node --t
 npx serve .           # or any static server
 ```
 
-There is no build step. The files in this folder are what GitHub Pages serves.
+There is no build step. The files in this folder are what GitHub Pages serves. The demo's fonts (Bricolage Grotesque, Source Serif 4, IBM Plex Mono, all SIL OFL) were copied into `fonts/` from the `@fontsource` npm packages listed in `package.json`.
 
 ## Limitations
 

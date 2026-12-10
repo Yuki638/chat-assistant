@@ -1,72 +1,132 @@
 <!doctype html>
-<html lang="en" data-theme="larkspur">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chat assistant demo · Larkspur Lane Rentals (fictional) · Yuki Works</title>
-  <meta name="description" content="A website chat assistant that answers only from a business's own help pages, cites its source, and says when it doesn't know. Runs in the browser. Yuki Works showcase.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Larkspur Lane front desk · a fictional letting agency · Yuki Works concept</title>
+  <meta name="description" content="A front-desk assistant that answers only from the tenant handbook, highlights the exact passage it quotes, and says when it doesn't know. Runs in your browser. A Yuki Works concept with a fictional letting agency.">
+  <meta name="theme-color" content="#F4F0E6">
+  <meta property="og:title" content="Every answer, highlighted. · Larkspur Lane front desk">
+  <meta property="og:description" content="A front-desk assistant that answers only from the handbook and shows you the passage. Fictional agency, Yuki Works concept.">
+  <meta property="og:image" content="https://yuki638.github.io/chat-assistant/shots/cover.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="demo.css">
 </head>
 <body>
-  <div class="demo-bar">
-    <p><strong>Demo.</strong> Larkspur Lane Rentals is a fictional business made up for this Yuki Works showcase.
-      <a href="https://github.com/Yuki638/chat-assistant">See the code on GitHub</a></p>
+  <a class="skip" href="#handbook">Skip to the handbook</a>
+
+  <div class="ribbon">
+    <p><span class="mono">Concept</span> Larkspur Lane is a fictional letting agency. Its homes, policies and contact details are made up for this Yuki Works showcase.</p>
   </div>
 
-  <header class="site">
-    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15 16 6l11 9v11H5z" fill="currentColor"/><path d="M13 26v-7h6v7" fill="#FAF8F4"/></svg>Larkspur Lane</a>
+  <header class="masthead">
+    <a class="brand" href="./">
+      <svg class="spike" viewBox="0 0 28 44" aria-hidden="true">
+        <path d="M14 43V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="11" cy="35" r="5.2"/><circle cx="17.5" cy="27.5" r="4.6"/><circle cx="10.8" cy="20.5" r="4"/>
+        <circle cx="16.6" cy="14" r="3.2"/><circle cx="12" cy="8.6" r="2.4" class="bud"/><circle cx="15" cy="4" r="1.5" class="bud"/>
+      </svg>
+      <span class="wordmark">Larkspur Lane<small>Lettings &amp; property care</small></span>
+    </a>
     <nav aria-label="Main">
-      <a href="#help">Tenant help</a>
-      <a href="#how">How the assistant works</a>
+      <a href="#handbook">Handbook</a>
+      <a href="#desk" data-open-desk>Front desk</a>
+      <a href="#honest">How it stays honest</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">Rentals &amp; property management</p>
-      <h1 id="hero-title">Rental homes, looked after properly.</h1>
-      <p class="lede">Questions about applying, rent, repairs or moving out? Our help assistant answers from the help pages below and shows you exactly where each answer comes from.</p>
-      <button class="cta" type="button" data-open-chat>Ask the help assistant</button>
-      <div class="try">
-        <p id="try-label">Try a question:</p>
-        <ul aria-labelledby="try-label">
-          <li><button type="button" data-ask>Can I paint my bedroom?</button></li>
-          <li><button type="button" data-ask>When do I get my deposit back?</button></li>
-          <li><button type="button" data-ask>What's the weather tomorrow?</button></li>
+      <div class="hero-head">
+        <p class="kicker mono">Tenant handbook · Edition 2026 · Fictional agency</p>
+        <h1 id="hero-title">Every answer, <span class="hero-mark"><span>highlighted.</span></span></h1>
+      </div>
+      <div class="hero-side">
+        <p class="lede">Our front desk answers from this handbook and nothing else. Ask it something and watch it find the passage it is quoting. Ask it something we never wrote down, and it will tell you so.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#desk" data-open-desk>Ask the front desk</a>
+          <a class="btn ghost" href="#honest">See how it decides</a>
+        </div>
+        <ul class="facts mono" aria-label="About the front desk">
+          <li><b>24</b> handbook sections</li>
+          <li>Runs in your browser</li>
+          <li>Questions are not sent anywhere</li>
         </ul>
       </div>
     </section>
 
-    <section id="help" class="help" aria-labelledby="help-title">
-      <h2 id="help-title">Tenant help pages</h2>
-      <p class="section-lede">This is everything the assistant knows. The page and the assistant read the same Markdown files, so they never disagree.</p>
-      <div id="faq-list"><p>Loading help pages…</p></div>
-    </section>
-
-    <section id="how" class="how" aria-labelledby="how-title">
-      <h2 id="how-title">How the assistant works</h2>
-      <ol class="steps">
-        <li><h3>Reads only your content</h3><p>The help pages are split into short passages and turned into vectors by a small embedding model that runs in the visitor's browser. No server, no API key.</p></li>
-        <li><h3>Answers with its source</h3><p>A question is matched against those passages. The best match is quoted word for word, with a link to the exact section it came from.</p></li>
-        <li><h3>Says when it doesn't know</h3><p>If no passage is similar enough, it doesn't guess. It says so and points to the office's email and phone number instead.</p></li>
-      </ol>
-      <div class="theme">
-        <p id="theme-label">Widget theme (set with CSS variables):</p>
-        <div role="group" aria-labelledby="theme-label">
-          <button type="button" data-theme-btn="larkspur" aria-pressed="true">Larkspur</button>
-          <button type="button" data-theme-btn="yuki" aria-pressed="false">Yuki Works dark</button>
+    <div class="workspace">
+      <nav class="rail" aria-labelledby="rail-title">
+        <div class="rail-head">
+          <h2 id="rail-title" class="mono">Contents</h2>
+          <p class="rail-legend mono" aria-hidden="true"><span>Match</span><i class="t t1"></i><i class="t t2"></i></p>
         </div>
+        <ol id="rail-list" class="rail-list"></ol>
+      </nav>
+
+      <article class="book" id="handbook" aria-labelledby="book-title" tabindex="-1">
+        <header class="book-head">
+          <p class="runhead mono">Larkspur Lane · Tenant handbook</p>
+          <h2 id="book-title">The tenant handbook</h2>
+          <p class="book-intro">Everything the front desk knows is on this page. The desk and the page read the same four Markdown files, so they can't disagree.</p>
+        </header>
+        <div id="chapters"><p class="loading">Opening the handbook…</p></div>
+      </article>
+
+      <aside class="desk" id="desk" aria-label="Front desk" data-sheet="rest">
+        <div class="desk-head">
+          <button class="sheet-toggle" type="button" aria-expanded="false" aria-controls="desk-mount">
+            <span class="desk-eyebrow mono"><i class="live" aria-hidden="true"></i>Front desk</span>
+            <span class="desk-hint">Ask about renting with us</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="desk-eyebrow mono desk-eyebrow-wide"><i class="live" aria-hidden="true"></i>Front desk · answers from the handbook only</p>
+          <div class="scan" aria-hidden="true">
+            <div class="scan-bars" id="scan-bars"></div>
+            <p class="scan-cap mono" id="scan-cap">24 sections, waiting for a question</p>
+          </div>
+        </div>
+        <div id="desk-mount" class="desk-mount"></div>
+      </aside>
+    </div>
+
+    <section class="honest" id="honest" aria-labelledby="honest-title">
+      <div class="honest-head">
+        <p class="kicker mono">How it stays honest</p>
+        <h2 id="honest-title">It only speaks when the handbook clearly does.</h2>
+        <p>Your question is turned into numbers by a small language model running in your browser, and compared with every sentence of the handbook. The closest section gets a score from 0 to 1, and two lines decide what the desk is allowed to do.</p>
       </div>
+
+      <figure class="chart">
+        <div id="chart" class="chart-svg"></div>
+        <figcaption>
+          <p>All 55 questions from our <a href="eval.html">calibration page</a>, plotted by the score of their closest section. <span class="key in">Filled</span>: questions the handbook answers. <span class="key out">Hollow</span>: questions it doesn't.</p>
+          <p class="mono small">The two lines were tuned on these same questions, so this is a sanity check, not a benchmark.</p>
+        </figcaption>
+      </figure>
+
+      <ol class="rules">
+        <li><span class="mono">0.72 and up</span><h3>Quote it</h3><p>The desk quotes the passage word for word, links it, and it lights up in the handbook. It can't state anything the handbook doesn't say.</p></li>
+        <li><span class="mono">0.62 – 0.72</span><h3>Say it's not sure</h3><p>Close, but not close enough to answer. The desk offers the nearest sections as buttons and doesn't guess.</p></li>
+        <li><span class="mono">Below 0.62</span><h3>Say it doesn't know</h3><p>Nothing in the handbook matches. The desk says so and gives you the office's email and phone number.</p></li>
+      </ol>
     </section>
   </main>
 
-  <footer class="site-foot">
-    <p>Larkspur Lane Rentals, its policies and its contact details are fictional; example.com and 555 numbers are reserved for examples.</p>
-    <p>Made by Yuki Works</p>
+  <footer class="colophon">
+    <div class="colophon-brand">
+      <p class="wordmark">Larkspur Lane</p>
+      <p>Larkspur Lane, its homes, its policies, its office hours and its contact details are fictional. example.com and 555 numbers are reserved for examples.</p>
+    </div>
+    <div class="colophon-meta">
+      <p>Set in Bricolage Grotesque, Source Serif 4 and IBM Plex Mono. Search runs on bge-small-en-v1.5 in your browser.</p>
+      <p><a href="https://github.com/Yuki638/chat-assistant">Code on GitHub</a> · <a href="eval.html">Calibration</a> · <a href="https://yukiworks.live/">Made by Yuki Works</a></p>
+    </div>
   </footer>
 
   <script type="module" src="demo.js"></script>
-  <script type="module" src="widget/widget.js" data-yw-chat data-kb="kb/manifest.json"></script>
+  <script type="module" src="widget/widget.js" data-yw-chat data-kb="kb/manifest.json" data-mount="#desk-mount"></script>
 </body>
 </html>
